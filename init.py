@@ -1,11 +1,11 @@
 
 import flet as ft
-from fpdf import FPDF   
+from fpdf import FPDF  
 
 # clase para el formulario
 class FormularioApp:
     def __init__(self):
-        # Campos del formulario
+        # Campos de texto para que el usuario ingrese datos
         self.nombre = ft.TextField(label="Nombre", width=300, border_radius=10, bgcolor="#D291BC")
         self.correo = ft.TextField(label="Correo", width=300, border_radius=10, bgcolor="#D291BC")
         self.telefono = ft.TextField(label="Teléfono", width=300, border_radius=10, bgcolor="#D291BC")
@@ -19,7 +19,6 @@ class FormularioApp:
             bgcolor="#7412C5"
         )
         
-        # resultado
         self.resultado = ft.Text(value="", size=16, color="black")
 
     # Función que genera el PDF con los datos
@@ -35,14 +34,14 @@ class FormularioApp:
             for linea in self.resultado.value.split("\n"):
                 pdf.cell(200, 10, txt=linea, ln=True)
 
-            pdf.output("formulario.pdf")  
+            # Guardamos el archivo
+            pdf.output("formulario.pdf") 
             self.page.snack_bar = ft.SnackBar(ft.Text("📄 PDF generado como 'formulario.pdf'"))
             self.page.snack_bar.open = True
         self.page.update()
 
-    # Función que se ejecuta cuando se presiona el botón "Enviar"
     def enviar_datos(self, e):
-        # Validación de campos obligatorios
+        
         if not self.asunto.value or not self.mensaje.value:
             self.page.snack_bar = ft.SnackBar(ft.Text("⚠️ Asunto y Mensaje son obligatorios."))
             self.page.snack_bar.open = True
@@ -57,7 +56,7 @@ class FormularioApp:
             self.page.snack_bar = ft.SnackBar(ft.Text("✅ Datos enviados con éxito!"))
             self.page.snack_bar.open = True
 
-        # Limpieza de los campos después de enviar
+        # Se limpian los campos después de enviar
         self.nombre.value = ""
         self.correo.value = ""
         self.telefono.value = ""
@@ -65,9 +64,9 @@ class FormularioApp:
         self.mensaje.value = ""
         self.page.update()
 
-    # Función principal que crea la interfaz
+    # Función principal
     def main(self, page: ft.Page):
-        self.page = page  # Guardamos la referencia a la página
+        self.page = page  
         self.page.title = "Formulario Básico con Flet"
         self.page.bgcolor = "#D271BD"  
         self.page.vertical_alignment = ft.MainAxisAlignment.CENTER
@@ -101,7 +100,7 @@ class FormularioApp:
                     self.asunto,
                     self.mensaje,
                     boton_enviar,
-                    boton_pdf,   # 👈 agregado
+                    boton_pdf,   
                     self.resultado
                 ],
                 alignment=ft.MainAxisAlignment.CENTER,
